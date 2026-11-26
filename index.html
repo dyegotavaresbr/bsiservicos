@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSI Serviços Industriais</title>
+<meta name="description" content="BSI – Bomfim Serviços Industriais. Serviços industriais, liner/PEAD, tubulações e manutenção predial. Sede em Mossoró-RN.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sólido, técnico e confiável — empresa de campo, petróleo e indústria
+   IDEA: o próprio portfólio da BSI — fotos de obra em campo, faixas azul-petróleo e verde da marca
+   PICTURE: foto de equipe em obra ocupando o hero, com tubulação desenhada atravessando a faixa
+   COLOUR and TYPE: azul profundo #0f2f57 dominante, branco, verde BSI #6cbf3c como acento; Barlow Condensed + Barlow
+   LAYOUT: hero de foto cheia, faixas alternadas, obras por estado em abas, parceiros em grade, mapa+contato no fim */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1626);--soft:light-dark(#eef3f8,#112238);--ink:light-dark(#0e1b2c,#e7eef6);--mute:light-dark(#4a5a6e,#9fb1c6);
+--blue:#0f2f57;--blue2:#1d4f8c;--green:#6cbf3c;--green-ink:light-dark(#3d8a19,#8fd765);--line:light-dark(#d9e2ec,#22374f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,50px)}
+h3{font-size:24px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;margin-top:14px}
+.kicker{color:var(--green-ink);font-weight:600;margin-bottom:10px;display:block}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;color:#0f2f57;box-shadow:0 2px 14px #0f2f5726}
+.nav{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo img{height:44px;width:auto}
+.logo small{font-size:13px;line-height:1.15;color:#4a5a6e;max-width:9em}
+@media(max-width:420px){.logo small{display:none}}
+.menu{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.menu a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:16px}
+.menu a:hover{background:#eef3f8}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.wa{background:var(--green);color:#0c2209}
+.btn.wa:hover{filter:brightness(1.08)}
+.btn.ghost{border:2px solid #ffffffb0;color:#fff}
+.btn.ghost:hover{background:#ffffff18}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#0f2f57;width:46px;height:46px;cursor:pointer}
+@media(max-width:960px){
+ .burger{display:block}.nav .btn{display:none}
+ .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;box-shadow:0 10px 20px #0f2f5726;flex-direction:column;padding:8px max(5vw,16px) 16px}
+ .menu.open{display:flex}
+}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--blue) url(img/hero.jpg) center/cover;min-height:min(86vh,760px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0a2140f2 0%,#0f2f57d0 42%,#0f2f5730 75%),linear-gradient(0deg,#0a2140cc,#0000 45%)}
+.hero .in{position:relative;padding:clamp(80px,12vw,150px) max(5vw,16px) clamp(40px,6vw,72px);max-width:1240px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(42px,6.4vw,76px);max-width:14ch}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:19px;max-width:52ch;margin:20px 0 28px;color:#dfe9f5}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.pipe{position:absolute;left:0;right:0;bottom:-1px;height:22px;background:linear-gradient(180deg,#8fd765,var(--green) 40%,#3f8a1d);box-shadow:inset 0 -4px 0 #2f6c14}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:44px;border-top:1px solid #ffffff40;padding-top:22px;max-width:860px}
+.facts div{padding-right:16px}
+.facts b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#c4d4e6}
+@media(max-width:600px){.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}}
+
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about .photo{position:relative}
+.about .photo img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.about .photo img+img{position:absolute;width:46%;right:-14px;bottom:-30px;border:6px solid var(--bg);aspect-ratio:1}
+.mvv{margin-top:56px}
+.mvv article{border-radius:14px;padding:clamp(26px,3vw,40px);color:#fff;min-height:220px;position:relative;overflow:hidden}
+.mvv article:nth-child(1){background:var(--blue)}
+.mvv article:nth-child(2){background:var(--blue2)}
+.mvv article:nth-child(3){background:#2f6c14}
+.mvv article::after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:26px solid #ffffff14}
+.mvv h3{font-size:clamp(30px,3vw,38px);margin-bottom:12px;color:#fff}
+.mvv p,.mvv li{font-size:17px;color:#e6eef7}
+.mvv ul{margin:0;padding-left:20px}
+.mvv li{margin-bottom:6px}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.about .photo img+img{display:none}}
+
+/* serviços */
+.services{background:var(--blue);color:#fff}
+.services .lead{color:#c4d4e6}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:40px}
+.svc{background:#ffffff0e;border:1px solid #ffffff22;border-radius:10px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+.svc svg{flex:none;width:38px;height:38px;color:var(--green)}
+.svc h3{font-size:21px;margin-bottom:4px}
+.svc p{font-size:15px;color:#c4d4e6;margin:0}
+.special{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:56px;align-items:center}
+.special img{border-radius:10px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.special ul{list-style:none;padding:0;margin:18px 0 0}
+.special li{padding:12px 0;border-bottom:1px solid #ffffff26;display:flex;gap:12px}
+.special li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--green)}
+.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.qc p{background:#0a2140;border-left:4px solid var(--green);padding:16px 18px;border-radius:6px;font-size:15px;color:#dfe9f5;margin:0}
+@media(max-width:860px){.special,.qc{grid-template-columns:minmax(0,1fr)}}
+
+/* obras */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 22px}
+.tabs button{font:600 16px Barlow,sans-serif;min-height:44px;padding:8px 18px;border-radius:30px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs button:hover{border-color:var(--blue2)}
+.obra{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);background:var(--soft);border-radius:12px;overflow:hidden;min-height:420px}
+.obra img{width:100%;height:100%;min-height:100%;object-fit:cover}
+.obra .txt{padding:clamp(24px,4vw,48px)}
+.obra h3{font-size:clamp(30px,3.4vw,40px);margin-bottom:6px}
+.obra .tag{color:var(--mute);font-size:15px;margin-bottom:20px}
+.obra ul{margin:0;padding:0;list-style:none}
+.obra li{padding:14px 0;border-top:1px solid var(--line)}
+.obra li b{display:block;font-weight:600}
+.obra li span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.obra{grid-template-columns:minmax(0,1fr)}.obra img{aspect-ratio:16/10;height:auto}}
+.clients{margin-top:44px;color:var(--mute);font-size:15px}
+.clients div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.clients span{border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--ink);white-space:nowrap}
+
+/* parceiros */
+.partners{background:var(--soft)}
+.partner{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;height:170px;display:flex;justify-content:center;align-items:center;text-align:center;transition:transform .25s,box-shadow .25s}
+.partner:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0f2f5722}
+.partner img{max-width:88%;max-height:74px;width:auto;height:auto;object-fit:contain}
+.partner img.tall{max-height:110px;border-radius:8px}
+.partner b{font:700 clamp(26px,2.6vw,32px)/1.05 "Barlow Condensed",sans-serif;color:#1d4f8c}
+
+/* carrossel */
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track>*{scroll-snap-align:start;flex:0 0 calc((100% - 54px)/4)}
+.mvv.track>*{flex-basis:calc((100% - 18px)/2)}
+@media(max-width:980px){.track>*{flex-basis:calc((100% - 36px)/3)}}
+@media(max-width:760px){.track>*,.mvv.track>*{flex-basis:calc((100% - 18px)/1.6)}}
+@media(max-width:480px){.track>*,.mvv.track>*{flex-basis:86%}}
+.carnav{display:flex;align-items:center;gap:10px;margin-top:14px}
+.carnav small{color:var(--mute);font-size:14px}
+.arrow{width:46px;height:46px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrow:hover{border-color:var(--blue2)}
+.arrow:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:4px;margin-left:auto}
+.dots button{width:22px;height:30px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:5px;background:var(--line);transition:width .2s}
+.dots button[aria-current=true]::before{width:22px;background:var(--green)}
+
+/* locação */
+.rent{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eq{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.eq .top{display:flex;gap:12px;align-items:center}
+.eq svg{flex:none;width:34px;height:34px;color:var(--blue2)}
+:root[data-theme=dark] .eq svg{color:#8fbaf0}
+.eq h3{font-size:21px}
+.eq .bot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--green-ink);white-space:nowrap}
+.ok::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #6cbf3c33}
+.eq a{font-size:15px;font-weight:600;color:var(--blue2);text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+:root[data-theme=dark] .eq a{color:#8fbaf0}
+.eq a:hover{text-decoration:underline}
+.rent .note{font-size:14px;color:var(--mute);margin-top:16px}
+@media(max-width:900px){.rent{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* localização + contato */
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin-top:36px}
+.loc .pic{position:relative;border-radius:12px;overflow:hidden;min-height:340px}
+.loc .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pin{position:absolute;left:16px;bottom:16px;right:16px;background:#0f2f57ee;color:#fff;border-radius:10px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.pin svg{flex:none;color:var(--green)}
+.card{background:var(--soft);border-radius:12px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:14px;align-items:flex-start}
+.row svg{flex:none;width:26px;height:26px;color:var(--blue2);margin-top:2px}
+:root[data-theme=dark] .row svg{color:#8fbaf0}
+.row small{display:block;color:var(--mute);font-size:14px}
+.row a{font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.row a:hover{text-decoration:underline}
+.card .btn.dark{background:var(--blue);color:#fff}
+.card .cta{margin-top:6px}
+@media(max-width:860px){.loc{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#0a2140;color:#c4d4e6;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px #0005;transition:transform .2s}
+.float:hover{transform:scale(1.07)}
+.totop{position:fixed;right:24px;bottom:90px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0004;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:hover{background:var(--blue2)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.partner,.totop{transition:none}.track{scroll-behavior:auto}}
+
+
+/* serviços no celular: pilha de pastas */
+@media(max-width:600px){
+ .sgrid{display:block;margin-top:28px;padding-bottom:8px}
+ .svc,.svc.reveal{position:sticky;top:calc(84px + var(--i)*9px);opacity:1;transform:none;min-height:132px;margin-bottom:16px;padding:22px 20px 20px;border-radius:18px;
+  background:linear-gradient(160deg,#1b4677,#123a66 60%,#0f2f57);border:1px solid rgba(255,255,255,.16);border-top-color:rgba(108,191,60,.6);
+  box-shadow:0 -10px 24px rgba(4,16,32,.45);-webkit-backdrop-filter:none;backdrop-filter:none;transform-origin:50% 0;transition:transform .35s var(--ease),filter .35s;will-change:transform}
+ .svc::after{content:"";position:absolute;top:0;left:22px;width:64px;height:5px;border-radius:0 0 6px 6px;background:var(--green)}
+ .svc:hover{transform:none}
+ .svc.under{filter:brightness(.78)}
+ .svc h3{font-size:22px}
+ .svc p{font-size:15px}
+}
+/* ===== camada moderna ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--glass:rgba(255,255,255,.12);--glass-b:rgba(255,255,255,.28)}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;z-index:50;background:linear-gradient(90deg,var(--green),#4f9fe0);transform-origin:0 50%;transform:scaleX(0)}
+header{background:rgba(255,255,255,.74);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid rgba(15,47,87,.08);box-shadow:none;transition:box-shadow .3s,background .3s}
+header.scrolled{background:rgba(255,255,255,.86);box-shadow:0 8px 30px rgba(15,47,87,.12)}
+.nav{transition:padding .3s var(--ease)}
+header.scrolled .nav{padding-block:6px}
+.logo img{transition:height .3s var(--ease)}
+header.scrolled .logo img{height:38px}
+.menu a{position:relative;color:#0f2f57;transition:color .2s,background .2s}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;background:var(--green);transform:scaleX(0);transition:transform .3s var(--ease)}
+.menu a:hover{background:rgba(15,47,87,.06)}
+.menu a.active{color:#2f6c14}.menu a.active::after,.menu a:hover::after{transform:scaleX(1)}
+.soc{display:flex;gap:8px;align-items:center}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .3s var(--ease),background .3s,border-color .3s,box-shadow .3s;text-decoration:none}
+.soc.light a{color:#1d4f8c;background:rgba(15,47,87,.06);border-color:rgba(15,47,87,.14)}
+.soc a:hover{transform:translateY(-3px);color:#fff;border-color:transparent}
+.soc a.s-ig:hover{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4);box-shadow:0 8px 20px rgba(225,48,108,.35)}
+.soc a.s-li:hover{background:#0a66c2;box-shadow:0 8px 20px rgba(10,102,194,.35)}
+.soc a.s-wa:hover{background:#25d366;box-shadow:0 8px 20px rgba(37,211,102,.35)}
+.hsoc a{width:40px;height:40px}
+.msoc{display:none}
+.hero-soc{margin-left:6px}
+@media(min-width:961px){.menu{flex-wrap:nowrap;white-space:nowrap}}
+@media(max-width:1380px){.logo small{display:none}}
+@media(max-width:1120px){.hsoc{display:none}}
+.btn{border-radius:999px;position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s,background .3s,border-color .3s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{transform:translateX(120%)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.wa{background:rgba(108,191,60,.88);color:#0c2209;border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(108,191,60,.35)}
+.btn.wa:hover{filter:none;background:rgba(124,207,74,.95);box-shadow:0 12px 30px rgba(108,191,60,.5)}
+.btn.ghost{background:var(--glass);border:1px solid var(--glass-b);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn.ghost:hover{background:rgba(255,255,255,.22)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(108,191,60,.12);border:1px solid rgba(108,191,60,.25);font-size:14px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.services .kicker{background:rgba(108,191,60,.14)}
+/* hero */
+.hero{overflow:hidden;background:#0a2140}
+.hero::before{display:none}
+.hero .bg{position:absolute;inset:-2%;background:url(img/hero.jpg) center/cover;animation:kb 24s ease-in-out infinite alternate;will-change:transform}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 85% 20%,rgba(79,159,224,.25),transparent 60%),linear-gradient(100deg,rgba(10,33,64,.95) 0%,rgba(15,47,87,.8) 45%,rgba(15,47,87,.2) 80%),linear-gradient(0deg,rgba(10,33,64,.85),transparent 50%)}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1%)}}
+.hero .in{z-index:1}
+.rise{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.facts{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:20px 22px;gap:8px}
+.facts div{padding-right:8px}
+.facts div+div{border-left:1px solid rgba(255,255,255,.14);padding-left:16px}
+@media(max-width:600px){.facts div:nth-child(3){border-left:0;padding-left:0}}
+.scrollcue{position:absolute;z-index:1;left:50%;bottom:44px;width:28px;height:44px;margin-left:-14px;border:2px solid rgba(255,255,255,.6);border-radius:16px}
+.scrollcue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(max-width:900px){.scrollcue{display:none}}
+/* reveal mais suave */
+.reveal{transform:translateY(28px) scale(.985);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+/* cards */
+.svc{position:relative;overflow:hidden;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:16px;transition:transform .35s var(--ease),border-color .35s,background .35s,opacity .8s var(--ease)}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),rgba(108,191,60,.22),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.svc:hover{transform:translateY(-5px);border-color:rgba(108,191,60,.55);background:rgba(255,255,255,.08)}
+.svc:hover::before{opacity:1}
+.svc svg{width:48px;height:48px;padding:10px;border-radius:14px;background:rgba(108,191,60,.14);border:1px solid rgba(108,191,60,.25);transition:transform .35s var(--ease)}
+.svc:hover svg{transform:rotate(-6deg) scale(1.06)}
+.services{background:radial-gradient(70% 60% at 100% 0%,rgba(79,159,224,.18),transparent 60%),radial-gradient(60% 50% at 0% 100%,rgba(108,191,60,.12),transparent 60%),var(--blue)}
+.special img,.obra img,.loc .pic img{transition:transform 1.2s var(--ease)}
+.special img{border-radius:18px}
+.special>img:hover,.obra:hover img,.loc .pic:hover img{transform:scale(1.04)}
+.special{overflow:visible}
+.qc p{border-radius:14px;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mvv article{border-radius:20px;transition:transform .4s var(--ease),box-shadow .4s}
+.mvv article:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(15,47,87,.25)}
+.tabs button{border-radius:999px;transition:background .3s,color .3s,border-color .3s,transform .2s}
+.tabs button:hover{transform:translateY(-1px)}
+.tabs button[aria-selected=true]{box-shadow:0 8px 20px rgba(15,47,87,.25)}
+.obra{border-radius:20px}
+.obra.anim img{animation:fadeIn .6s var(--ease)}
+.obra.anim .txt>*{animation:rise .6s var(--ease) both}
+.obra.anim .txt li{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i)*60ms + .1s)}
+@keyframes fadeIn{from{opacity:0;transform:scale(1.04)}to{opacity:1}}
+.clients span{transition:background .25s,border-color .25s}
+.clients span:hover{background:rgba(108,191,60,.1);border-color:rgba(108,191,60,.4)}
+.eq{border-radius:16px;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s,opacity .8s var(--ease)}
+.eq:hover{transform:translateY(-4px);border-color:rgba(108,191,60,.6);box-shadow:0 14px 30px rgba(15,47,87,.12)}
+.eq a{transition:gap .25s}
+.ok::before{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(108,191,60,.45)}50%{box-shadow:0 0 0 6px rgba(108,191,60,0)}}
+.partners{background:linear-gradient(180deg,var(--soft),var(--bg))}
+.partner{border-radius:18px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.partner img{filter:grayscale(.35);opacity:.9;transition:filter .3s,opacity .3s,transform .4s var(--ease)}
+.partner:hover img{filter:none;opacity:1;transform:scale(1.05)}
+.arrow{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s var(--ease),background .25s,border-color .25s}
+.arrow:not(:disabled):hover{transform:scale(1.08);background:var(--blue);color:#fff;border-color:var(--blue)}
+.card{border-radius:20px}
+.loc .pic{border-radius:20px}
+.pin{background:rgba(15,47,87,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:14px}
+footer{padding-top:48px}
+footer .wrap{align-items:center}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.flinks a{color:#c4d4e6;text-decoration:none;transition:color .2s}
+.flinks a:hover{color:#fff}
+.fbottom{margin-top:28px!important;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:14px}
+.fbottom a{color:#c4d4e6}
+.float{animation:ring 2.6s infinite}
+@keyframes ring{0%{box-shadow:0 8px 24px #0005,0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 8px 24px #0005,0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 8px 24px #0005,0 0 0 0 rgba(37,211,102,0)}}
+.totop{background:rgba(15,47,87,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25)}
+.totop svg{transition:transform .25s var(--ease)}
+.totop:hover svg{transform:translateY(-3px)}
+@media(max-width:960px){
+ .menu{display:flex;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+ .menu.open{opacity:1;visibility:visible;transform:none}
+ .menu a{padding:14px 12px;font-size:18px}
+ .menu a::after{bottom:8px;left:12px;right:auto;width:28px}
+ .msoc{display:flex;padding:12px 12px 4px}
+}
+@media(max-width:600px){.hero-soc{margin-left:0}.cta .btn{flex:1 1 auto;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.rise{opacity:1!important;transform:none!important;filter:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></symbol>
+ <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header id="hdr">
+ <nav class="nav" aria-label="Principal">
+  <a class="logo" href="#inicio" aria-label="BSI Serviços – início">
+   <img src="img/logo.png" alt="BSI" width="130" height="44">
+   <small>Bomfim Serviços Industriais</small>
+  </a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <div class="menu" id="menu">
+   <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#locacao">Locação</a><a href="#parceiros">Parceiros</a><a href="#localizacao">Localização</a>
+   <div class="soc light msoc"><a class="s-ig" href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener" aria-label="Instagram da BSI"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="s-li" href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn da BSI"><svg width="20" height="20"><use href="#i-li"/></svg></a><a class="s-wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="WhatsApp da BSI"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+  </div>
+  <div class="soc light hsoc"><a class="s-ig" href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener" aria-label="Instagram da BSI"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="s-li" href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn da BSI"><svg width="20" height="20"><use href="#i-li"/></svg></a><a class="s-wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="WhatsApp da BSI"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+  <a class="btn wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Orçamento</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="bg" aria-hidden="true"></div>
+ <div class="in">
+  <h1 class="rise" style="--d:.1s">Soluções industriais com <span>segurança</span> e qualidade</h1>
+  <p class="rise" style="--d:.25s">Sediada em Mossoró-RN, a BSI atende os mercados petrolífero e industrial em todo o Brasil — com especialidade em liner/PEAD, tubulações, caldeiraria e manutenção predial.</p>
+  <div class="cta rise" style="--d:.4s">
+   <a class="btn wa" href="https://wa.me/5584988050545?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+   <a class="btn ghost" href="#servicos">Conheça os serviços</a>
+   <div class="soc hero-soc"><a class="s-ig" href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener" aria-label="Instagram da BSI"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="s-li" href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn da BSI"><svg width="20" height="20"><use href="#i-li"/></svg></a><a class="s-wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="WhatsApp da BSI"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+  </div>
+  <div class="facts rise" style="--d:.55s">
+   <div><b data-count="7">7</b><span>estados atendidos</span></div>
+   <div><b data-count="13">13</b><span>linhas de serviço</span></div>
+   <div><b>4"–16"</b><span>dutos recuperados</span></div>
+   <div><b>NR-13</b><span>adequação de vasos de pressão</span></div>
+  </div>
+ </div>
+ <a class="scrollcue" href="#sobre" aria-label="Rolar para o conteúdo"><span></span></a>
+ <div class="pipe" aria-hidden="true"></div>
+</section>
+
+<section class="band" id="sobre">
+ <div class="wrap">
+  <div class="about">
+   <div class="reveal">
+    <span class="kicker">Sobre a empresa</span>
+    <h2>Corpo técnico especializado, do campo à edificação</h2>
+    <p class="lead">A BSI foi fundada com o propósito de atender às necessidades de serviços industriais do mercado. Com sede em Mossoró-RN, atua tanto no mercado local quanto no nacional, principalmente em empreendimentos nas áreas petrolífera e industrial.</p>
+    <p class="lead">Possui um amplo corpo técnico, especializado principalmente em liner/PEAD, e atua também na área civil, com manutenção predial, manutenção de escolas e demais demandas de conservação e adequação de edificações.</p>
+   </div>
+   <div class="photo reveal">
+    <img src="img/equipe.jpg" alt="Equipe da BSI em operação de campo junto a tubulação e válvulas">
+    <img src="img/mg.jpg" alt="Equipe BSI em usina solar em Buritizeiro-MG">
+   </div>
+  </div>
+  <div class="track mvv" id="mvv" aria-label="Missão, visão e valores">
+   <article><h3>Missão</h3><p>Crescer e contribuir com nossos colaboradores, parceiros e clientes, com o propósito de gerar valor na prestação dos nossos serviços.</p></article>
+   <article><h3>Visão</h3><p>Desenvolver soluções práticas e tecnológicas para nossos parceiros e clientes, conduzindo de forma ética e moral.</p></article>
+   <article><h3>Valores</h3><ul><li>Proximidade e respeito com os clientes</li><li>Segurança para funcionários e clientes</li><li>Qualidade e agilidade na execução</li><li>Transformar as pessoas, contribuindo para um mundo sustentável</li><li>Ética nas relações comerciais e trabalhistas</li></ul></article>
+  </div>
+  <div class="carnav" data-for="mvv"><small>Arraste para o lado</small></div>
+ </div>
+</section>
+
+<section class="band services" id="servicos">
+ <div class="wrap">
+  <span class="kicker" style="color:var(--green)">Serviços</span>
+  <h2>O que a BSI faz</h2>
+  <p class="lead">Da concepção do projeto à inspeção final, com equipe própria em campo ou em pipe shop.</p>
+  <div class="sgrid" id="sgrid"></div>
+
+  <div class="special">
+   <img src="img/campo.jpg" alt="Equipes da BSI em frentes de trabalho com tubulações">
+   <div>
+    <h3 style="font-size:clamp(28px,3vw,36px)">Serviços especializados</h3>
+    <ul>
+     <li>Furo direcional horizontal</li>
+     <li>Aplicação de liner PEAD em tubulações de aço novas</li>
+     <li>Construção de tubulações aéreas ou enterradas</li>
+     <li>Reabilitação de tubulações através de aplicação de liner PEAD</li>
+    </ul>
+   </div>
+  </div>
+
+  <h3 style="margin-top:56px;font-size:clamp(28px,3vw,36px)">Controle de qualidade</h3>
+  <div class="qc">
+   <p>Assegura que nossos equipamentos e serviços são projetados e produzidos para ir ao encontro e superar as expectativas dos nossos clientes.</p>
+   <p>Destaca as políticas e procedimentos necessários para melhoria e controle das diversas atividades, com sustentabilidade.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="obras">
+ <div class="wrap">
+  <span class="kicker">Obras realizadas</span>
+  <h2>Atuação em sete estados</h2>
+  <p class="lead">Recuperação de dutos, montagem eletromecânica, tanques e vasos de pressão para operadoras de petróleo, energia e indústria — no RN, BA, SE, CE, AM, MG e também em Alagoas.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="obra" id="obra" role="tabpanel" aria-live="polite"></div>
+  <div class="clients">
+   Clientes atendidos em obras do portfólio:
+   <div id="clients"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="locacao">
+ <div class="wrap rent">
+  <div>
+   <span class="kicker">Locação de equipamentos</span>
+   <h2>Equipamentos disponíveis para locação</h2>
+   <p class="lead">Além dos serviços, a BSI aluga equipamentos para soldagem, corte, caldeiraria e obras. Escolha o equipamento e consulte prazos e valores direto pelo WhatsApp.</p>
+   <div class="cta" style="margin-top:22px"><a class="btn wa" href="https://wa.me/5584988050545?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20a%20loca%C3%A7%C3%A3o%20de%20equipamentos." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Consultar locação</a></div>
+  </div>
+  <div>
+   <div class="rgrid" id="rgrid"></div>
+   <p class="note">Disponibilidade sujeita a confirmação no momento da reserva.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band partners" id="parceiros">
+ <div class="wrap">
+  <span class="kicker">Parceiros</span>
+  <h2>Quem caminha com a BSI</h2>
+  <p class="lead">Empresas parceiras que fortalecem nossa entrega em energia, transporte e indústria.</p>
+  <div class="track" id="ptrack" aria-label="Parceiros" style="margin-top:36px"></div>
+  <div class="carnav" data-for="ptrack"></div>
+ </div>
+</section>
+
+<section class="band" id="localizacao">
+ <div class="wrap">
+  <span class="kicker">Localização e contato</span>
+  <h2>Fale com a BSI</h2>
+  <div class="loc">
+   <div class="pic reveal">
+    <img src="img/sede.jpg" alt="Vista aérea da região da sede da BSI em Mossoró-RN">
+    <div class="pin"><svg width="28" height="28"><use href="#i-pin"/></svg><div><b>Bomfim Serviços Industriais</b><br>Alameda dos Cajueiros, Alto do Sumaré<br>Mossoró – RN, 59633-715</div></div>
+   </div>
+   <div class="card reveal">
+    <div class="row"><svg><use href="#i-pin"/></svg><div><small>Endereço</small>Alameda dos Cajueiros, Alto do Sumaré, Mossoró – RN, CEP 59633-715<br><a href="https://www.google.com/maps/search/?api=1&query=Alameda+dos+Cajueiros+Alto+do+Sumar%C3%A9+Mossor%C3%B3+RN+59633-715" target="_blank" rel="noopener">Abrir no Google Maps →</a></div></div>
+    <div class="row"><svg><use href="#i-wa"/></svg><div><small>WhatsApp e telefone</small><a href="https://wa.me/5584988050545" target="_blank" rel="noopener">(84) 98805-0545</a></div></div>
+    <div class="row"><svg><use href="#i-mail"/></svg><div><small>E-mail</small><a href="mailto:darcio@bsiservicos.com.br">darcio@bsiservicos.com.br</a></div></div>
+    <div class="row"><svg><use href="#i-ig"/></svg><div><small>Instagram</small><a href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener">@bomfimservicos</a></div></div>
+    <div class="row"><svg><use href="#i-li"/></svg><div><small>LinkedIn</small><a href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener">Bomfim Serviços Industriais</a></div></div>
+    <div class="cta">
+     <a class="btn wa" href="https://wa.me/5584988050545?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg width="20" height="20"><use href="#i-wa"/></svg>Solicitar orçamento</a>
+     <div class="soc light"><a class="s-ig" href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener" aria-label="Instagram da BSI"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="s-li" href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn da BSI"><svg width="20" height="20"><use href="#i-li"/></svg></a><a class="s-wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="WhatsApp da BSI"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo-light.png" alt="BSI" width="118" height="40" style="height:40px;width:auto"><span><b style="color:#fff">Bomfim Serviços Industriais</b><br>Mossoró – RN · Atuação nacional</span></div>
+  <nav class="flinks" aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#obras">Obras</a><a href="#locacao">Locação</a><a href="#parceiros">Parceiros</a><a href="#localizacao">Contato</a></nav>
+  <div class="soc "><a class="s-ig" href="https://www.instagram.com/bomfimservicos" target="_blank" rel="noopener" aria-label="Instagram da BSI"><svg width="20" height="20"><use href="#i-ig"/></svg></a><a class="s-li" href="https://www.linkedin.com/company/bomfim-servi%C3%A7os-industriais/posts/?feedView=all" target="_blank" rel="noopener" aria-label="LinkedIn da BSI"><svg width="20" height="20"><use href="#i-li"/></svg></a><a class="s-wa" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="WhatsApp da BSI"><svg width="20" height="20"><use href="#i-wa"/></svg></a></div>
+ </div>
+ <div class="wrap fbottom">
+  <span>© <span id="yr">2026</span> BSI – Bomfim Serviços Industriais</span><a href="https://wa.me/5584988050545" target="_blank" rel="noopener">(84) 98805-0545</a>
+ </div>
+</footer>
+
+<button class="totop" id="totop" aria-label="Voltar ao topo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<a class="float" href="https://wa.me/5584988050545" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg width="32" height="32"><use href="#i-wa"/></svg></a>
+
+<script>
+{
+const ic={
+ proj:'<path d="M4 20h16M6 20V8l6-4 6 4v12M10 20v-6h4v6"/>',
+ pipe:'<path d="M2 9h8a3 3 0 0 1 3 3v8M2 14h5a1 1 0 0 1 1 1v5M17 4v4M21 4v4M15 8h8"/>',
+ paint:'<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v3M11 14h2v7h-2z"/>',
+ blast:'<path d="M3 12h7l3-3v6l-3-3M15 8l5-3M15 12h6M15 16l5 3"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ weld:'<path d="M4 20 14 10M14 10l3-3 3 3-3 3zM6 4l1 3M10 3v3M3 8l3 1"/>',
+ boil:'<rect x="5" y="5" width="14" height="15" rx="3"/><path d="M9 2v3M15 2v3M5 12h14"/>',
+ well:'<path d="M12 2 6 22M12 2l6 20M8 15h8M9 10h6M4 22h16"/>',
+ wave:'<path d="M2 12h3l2-5 3 10 3-8 2 3h7"/>',
+ drone:'<circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="m7 7 3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/>',
+ eng:'<path d="M9 3h6l1 4H8l1-4ZM6 7h12v3a6 6 0 0 1-12 0V7Z"/><path d="M12 16v5M8 21h8"/>',
+ build:'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 13h2v2H9zM13 13h2v2h-2z"/>'};
+const svcs=[
+ ['eng','Engenharia e fiscalização','Serviço de engenharia, acompanhamento e fiscalização de obras.'],
+ ['proj','Projetos mecânicos','Elaboração e concepção de projetos mecânicos.'],
+ ['pipe','Tubulações','Construção e montagem de tubulações.'],
+ ['paint','Revestimento externo','Revestimento externo e pintura em tubulações e dutos.'],
+ ['blast','Jateamento e pintura','Jateamento industrial e pintura.'],
+ ['search','Inspeções em tubulações','Inspeções em tubulações em geral.'],
+ ['layers','Liner / PEAD','Inserção e remoção de liner/PEAD.'],
+ ['boil','Caldeiraria','Caldeiraria em geral, no campo ou em pipe shop.'],
+ ['weld','Soldagens especiais','Soldagens especiais para aplicações industriais.'],
+ ['well','Poços de petróleo e gás','Instalação de equipamentos e acessórios em poços.'],
+ ['wave','Ensaios não destrutivos','Execução de ensaios não destrutivos (END).'],
+ ['drone','Inspeção por drone','Inspeção de torres eólicas por drone.'],
+ ['build','Manutenção predial','Manutenção predial, de escolas e adequação de edificações.']];
+document.getElementById('sgrid').innerHTML=svcs.map(([i,t,d],k)=>`<div class="svc reveal" style="--i:${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const obras=[
+ {id:'rn',uf:'Rio Grande do Norte',img:'rn1.jpg',alt:'Soldador da BSI trabalhando em duto no RN',items:[
+  ['Ampliação da usina de biocombustível','Refinaria Bagam — sistema de coalescedores e linha do traço de vapor, com adequação à NR-13 em 60 vasos de pressão.'],
+  ['Recuperação de dutos de 8" a 16"','Gasodutos e oleodutos no campo de Serra Macau, Alto do Rodrigues.'],
+  ['Recuperação de dutos de 16"','Gasodutos e oleodutos no campo de Canto do Amaro, Mossoró.'],
+  ['Poços do campo Colibri Cardeal','Construção e instalação dos poços de petróleo — Partex Brasil.'],
+  ['Campo Ponta do Mel','Linha de inox de compressão de gás e sistema de queimador — Central Resources.'],
+  ['Campos Pereiro e Carnaúba','Inspeção interna e externa de tanques de produção de 60 m³ e pintura — Sonangol Hidrocarbonetos.']]},
+ {id:'ba',uf:'Bahia',img:'ba.jpg',alt:'Tubulações em campo de produção na Bahia',items:[
+  ['Reparo de dutos de 4" a 12"','Inserção de liner expandido nos campos de Candeias, Bálsamo e Mirangas.'],
+  ['10 km de tubulação de 10"','Campo de produção de Araçás — Petrobras.']]},
+ {id:'se',uf:'Sergipe',img:'se.jpg',alt:'Reparo de duto com flange em Sergipe',items:[
+  ['Recuperação de dutos de 4" a 16"','Gasodutos e oleodutos em Carmópolis (SE).'],
+  ['4 tanques (caixa API) de 40 m³','Armazenamento de petróleo — Sigmarhoh.'],
+  ['2 vasos de pressão para well-testing','Certificação e instalação com adequação à NR-13 — Sigmarhoh.']]},
+ {id:'ce',uf:'Ceará',img:'ce.jpg',alt:'Técnico da BSI em montagem eletromecânica no Ceará',items:[
+  ['Inspeção de 8 tanques de 60 m³','Fiscalização e inspeção — Partex Brasil.'],
+  ['Usina de Quixadá','Montagem eletromecânica do reator e coalescedores — Petrobras.'],
+  ['Porto do Pecém','Controle de qualidade, tratamento e pintura das esteiras transportadoras.']]},
+ {id:'am',uf:'Amazonas',img:'am.jpg',alt:'Soldagem industrial',items:[
+  ['Sistema de cromatografia','Recuperação do sistema — Fucapi.'],
+  ['Tanques de água de 250 m³','Inspeção dimensional e soldagem — Metalúrgica Magalhães.'],
+  ['Tanques de armazenamento de fluidos','Controle de qualidade — Premium Engenharia.']]},
+ {id:'mg',uf:'Minas Gerais',img:'mg.jpg',alt:'Equipe BSI no projeto UFV Riacho, em Buritizeiro-MG',items:[
+  ['Projeto UFV Riacho','Galvanização a frio em tubulações — Trina Tracker | Trina Solar, Buritizeiro (MG).']]}];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('obra');
+tabs.innerHTML=obras.map((o,i)=>`<button role="tab" id="t-${o.id}" aria-selected="${i==0}" data-i="${i}">${o.uf}</button>`).join('');
+const show=i=>{const o=obras[i];panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+ panel.innerHTML=`<img src="img/${o.img}" alt="${o.alt}"><div class="txt"><h3>${o.uf}</h3><div class="tag">${o.items.length} ${o.items.length>1?'obras em destaque':'obra em destaque'}</div><ul>${o.items.map(([t,d],k)=>`<li style="--i:${k}"><b>${t}</b><span>${d}</span></li>`).join('')}</ul></div>`;
+ tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i));};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=[...tabs.children],c=bs.indexOf(document.activeElement);if(c<0)return;const n=(c+(e.key=='ArrowRight'?1:-1)+bs.length)%bs.length;bs[n].focus();show(n)});
+show(0);
+
+document.getElementById('clients').innerHTML=['Petrobras','Partex Brasil','Sonangol','Central Resources','Sigmarhoh','Refinaria Bagam','Trina Solar','Fucapi','Metalúrgica Magalhães','Premium Engenharia','Porto do Pecém'].map(c=>`<span>${c}</span>`).join('');
+
+const parc=[['Trina Solar','p-trina.png'],['Socel Iveco Caminhões','p-socel.jpg','tall'],['Grupo VordCab','p-vordcab.png','tall'],['Renova Engenharia','p-renova.png'],['Perbras','p-perbras.png','tall'],['Anna Karolina Transportes']];
+document.getElementById('ptrack').innerHTML=parc.map(([n,f,c])=>`<div class="partner" title="${n}">${f?`<img src="img/${f}" alt="${n}"${c?` class="${c}"`:''}>`:`<b>${n}</b>`}</div>`).join('');
+
+const eqIc={
+ weld:'<path d="M4 20 14 10M14 10l3-3 3 3-3 3zM6 4l1 3M10 3v3M3 8l3 1"/>',
+ grind:'<circle cx="8" cy="15" r="5"/><path d="M8 15h.01M12 12l7-7 2 2-7 7"/>',
+ fan:'<circle cx="12" cy="12" r="9"/><path d="M12 12c0-4 2-6 4-6M12 12c4 0 6 2 6 4M12 12c0 4-2 6-4 6M12 12c-4 0-6-2-6-4"/>',
+ pead:'<rect x="3" y="9" width="7" height="6" rx="1"/><rect x="14" y="9" width="7" height="6" rx="1"/><path d="M10 12h4M12 5v4M9 5h6"/>',
+ drill:'<path d="M3 8h11l2 2v2l-2 2H8l-1 6H4l1-6H3z"/><path d="M16 11h5"/>',
+ gen:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="m12 8-2 4h4l-2 4M6 18v2M18 18v2"/>',
+ oxy:'<rect x="4" y="6" width="5" height="15" rx="2.5"/><rect x="11" y="6" width="5" height="15" rx="2.5"/><path d="M6.5 6V3M13.5 6V3M6.5 3h7M10 3l8-1"/>',
+ tools:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2ZM4 4l4 4M3 7l4-4"/>'};
+const eqs=[['weld','Máquina de solda'],['grind','Lixadeira'],['fan','Exaustor'],['pead','Máquina de PEAD'],['drill','Furadeira'],['gen','Gerador'],['oxy','Conjunto oxicorte'],['tools','Ferramentas em geral']];
+const wa=t=>'https://wa.me/5584988050545?text='+encodeURIComponent('Olá, gostaria de consultar a locação de: '+t+'.');
+document.getElementById('rgrid').innerHTML=eqs.map(([i,n])=>`<div class="eq reveal"><div class="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${eqIc[i]}</svg><h3>${n}</h3></div><div class="bot"><span class="ok">Disponível</span><a href="${wa(n)}" target="_blank" rel="noopener">Consultar →</a></div></div>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arrowSvg=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+function carousel(nav,auto){
+ const tr=document.getElementById(nav.dataset.for),items=[...tr.children];
+ const prev=document.createElement('button'),next=document.createElement('button'),dots=document.createElement('div');
+ prev.className=next.className='arrow';prev.setAttribute('aria-label','Anterior');next.setAttribute('aria-label','Próximo');
+ prev.innerHTML=arrowSvg('M15 18l-6-6 6-6');next.innerHTML=arrowSvg('M9 18l6-6-6-6');
+ dots.className='dots';
+ dots.innerHTML=items.map((_,i)=>`<button aria-label="Item ${i+1}"></button>`).join('');
+ nav.prepend(prev,next);nav.append(dots);
+ const step=()=>items[0].getBoundingClientRect().width+18;
+ const cur=()=>Math.round(tr.scrollLeft/step());
+ const atEnd=()=>tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+ const go=i=>{i=Math.max(0,Math.min(items.length-1,i));tr.scrollTo({left:i*step(),behavior:reduce?'auto':'smooth'})};
+ const upd=()=>{const c=atEnd()?items.length-1:cur();[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j==c));prev.disabled=tr.scrollLeft<4;next.disabled=atEnd()&&!auto};
+ prev.onclick=()=>go(cur()-1);next.onclick=()=>atEnd()?go(0):go(cur()+1);
+ [...dots.children].forEach((d,j)=>d.onclick=()=>go(j));
+ tr.tabIndex=0;tr.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();next.click()}if(e.key=='ArrowLeft'){e.preventDefault();prev.click()}});
+ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();
+ if(auto&&!reduce){let hold=false;const stop=()=>hold=true,go2=()=>hold=false;
+  ['mouseenter','touchstart','focusin'].forEach(ev=>tr.addEventListener(ev,stop,{passive:true}));['mouseleave','focusout'].forEach(ev=>tr.addEventListener(ev,go2));
+  tr.addEventListener('touchend',()=>setTimeout(go2,4000));
+  setInterval(()=>{if(!hold&&!document.hidden)next.click()},3200);}
+}
+document.querySelectorAll('.carnav').forEach(n=>carousel(n,n.dataset.for=='ptrack'));
+
+const toTop=document.getElementById('totop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>600),{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName=='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('reveal'));const k=sib.indexOf(el);if(k>0)el.style.transitionDelay=(k%4)*90+'ms';io.observe(el)});
+
+/* spotlight nos cards de serviço */
+document.querySelectorAll('.svc').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+
+/* header, barra de progresso e menu ativo */
+const hdr=document.getElementById('hdr'),bar=document.getElementById('progress');
+const links=[...document.querySelectorAll('.menu a[href^="#"]')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`;hdr.classList.toggle('scrolled',scrollY>20);
+ let cur='';secs.forEach(sc=>{if(sc.getBoundingClientRect().top<innerHeight*.35)cur='#'+sc.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==cur))};
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
+
+
+/* pilha de pastas (mobile) */
+const svcEls=[...document.querySelectorAll('.svc')],mq=matchMedia('(max-width:600px)');
+const stack=()=>{if(!mq.matches){svcEls.forEach(c=>{c.style.transform='';c.classList.remove('under')});return}
+ const tops=svcEls.map(c=>c.getBoundingClientRect().top);
+ svcEls.forEach((c,i)=>{let n=0;for(let j=i+1;j<svcEls.length;j++)if(tops[j]-tops[i]<40)n++;
+  c.style.transform=n&&!reduce?`scale(${1-Math.min(n,4)*.025})`:'';c.classList.toggle('under',n>0)})};
+addEventListener('scroll',()=>requestAnimationFrame(stack),{passive:true});mq.addEventListener('change',stack);stack();
+
+/* contadores */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target,n=+el.dataset.count;cio.unobserve(el);if(reduce)return;let t0;const tick=t=>{t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+}
+</script>
+</body>
+</html>
