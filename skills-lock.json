@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "dns": {
+      "source": "hostinger/hostinger-agent-skills",
+      "commit": "d950a084183860a87b4c4d2fec8a5bad324f5349",
+      "sourceType": "github",
+      "skillPath": "skills/dns/SKILL.md",
+      "computedHash": "48e47e81759a0fe2f0a4f787b1ebc27e845be65d6040eb5a2631955c9fe1bde5"
+    }
+  }
+}
